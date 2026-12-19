@@ -1,0 +1,80 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  /* Optical compensation for light text on dark backgrounds */
+  .dark body {
+    letter-spacing: 0.005em;
+  }
+
+  /* Custom engineering slider thumb */
+  input[type="range"].eng-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  input[type="range"].eng-slider::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 9999px;
+  }
+
+  input[type="range"].eng-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 9999px;
+    background: #2563eb;
+    border: 2px solid #ffffff;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+    margin-top: -7px;
+    transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+  }
+
+  .dark input[type="range"].eng-slider::-webkit-slider-thumb {
+    background: #3b82f6;
+    border-color: #0f172a;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+  }
+
+  input[type="range"].eng-slider:hover::-webkit-slider-thumb {
+    transform: scale(1.1);
+  }
+
+  input[type="range"].eng-slider:focus-visible::-webkit-slider-thumb {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+  }
+
+  input[type="range"].eng-slider::-moz-range-track {
+    height: 6px;
+    border-radius: 9999px;
+  }
+
+  input[type="range"].eng-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 9999px;
+    background: #2563eb;
+    border: 2px solid #ffffff;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+    transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+  }
+
+  .dark input[type="range"].eng-slider::-moz-range-thumb {
+    background: #3b82f6;
+    border-color: #0f172a;
+  }
+}
